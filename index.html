@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mateo Cioppa, Software Engineer &amp; Computer Engineering Student</title>
-  <meta name="description" content="Computer Engineering student at UNLP. Former Co-founder & CTO at OrbitUp. Focused on low-level systems, network security, and applied AI." />
+  <title>Mateo Cioppa — Cybersecurity, Systems &amp; Software Engineer</title>
+  <meta name="description" content="Computer Engineering student at UNLP. Cybersecurity, AppSec, Linux internals, defensive Python tooling, and former CTO at OrbitUp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -23,7 +23,8 @@
 
     <div class="header-nav">
       <nav class="nav-links" id="site-nav">
-        <a href="#work">Work</a>
+        <a href="#security">Security</a>
+        <a href="#work">Systems</a>
         <a href="#story">Background</a>
         <a href="#stack">Stack</a>
         <a href="#certs">Certs</a>
@@ -31,9 +32,9 @@
       </nav>
 
       <div class="header-actions">
-        <a class="action-pill" href="https://github.com/kyurinn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="action-pill" href="https://github.com/kyurinn/cyber-ai-portfolio" target="_blank" rel="noopener noreferrer">Cyber Repo ↗</a>
         <a class="action-pill" href="https://www.linkedin.com/in/mateo-cioppa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a class="action-pill" href="./cv.html" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        <a class="action-pill" href="./cv-cyber.html" target="_blank" rel="noopener noreferrer">CV ↗</a>
       </div>
 
       <button class="menu-toggle" id="menu-btn" aria-label="Toggle navigation">Menu</button>
@@ -46,9 +47,11 @@
     <!-- HERO SECTION -->
     <section class="hero" id="hero">
       <div class="hero-meta">
+        <span>Cybersecurity &amp; Systems</span>
+        <span>/</span>
         <span>UNLP Computer Engineering</span>
         <span>/</span>
-        <span>Former Startup CTO</span>
+        <span>Former CTO @ OrbitUp</span>
       </div>
 
       <h1 class="hero-title">
@@ -56,7 +59,7 @@
       </h1>
 
       <p class="hero-bio">
-        Software engineer based in Argentina. Former Co-founder &amp; CTO at OrbitUp, where I spent 1.5 years architecting and shipping edtech software to 800+ university students across mobile, web, and desktop. Currently studying Computer Engineering at UNLP, focusing on low-level systems, network security, and applied AI.
+        Cybersecurity &amp; Systems Engineer based in Argentina. Former Co-founder &amp; CTO at OrbitUp, where I spent 18 months architecting, securing, and operating multi-tenant production systems serving 800+ university students. Currently studying Computer Engineering at UNLP with a focus on AppSec, Linux internals, defensive Python tooling, and low-level systems.
       </p>
 
       <div class="hero-status-line">
@@ -65,16 +68,108 @@
       </div>
 
       <div class="hero-buttons">
-        
-        
         <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-secondary" href="https://github.com/kyurinn/cyber-ai-portfolio" target="_blank" rel="noopener noreferrer">cyber-ai-portfolio ↗</a>
+        <a class="btn btn-secondary" href="./cv-cyber.html" target="_blank" rel="noopener noreferrer">Open CV ↗</a>
+      </div>
+    </section>
+
+    <!-- SECTION: CYBERSECURITY & DEFENSIVE TOOLING -->
+    <section class="section" id="security">
+      <div class="section-header">
+        <span class="section-label">Cybersecurity &amp; Forensics</span>
+        <h2 class="section-heading">Defensive Tooling &amp; Labs</h2>
+        <p class="section-subtext">
+          Hands-on security engineering built on zero-dependency Python tooling, POSIX/Linux internals, and wargame labs.
+        </p>
+      </div>
+
+      <div class="security-grid">
+        <!-- Featured Security Repo -->
+        <article class="security-card featured">
+          <div>
+            <div class="project-item-top">
+              <h3 class="project-item-title">cyber-ai-portfolio · Defensive Python Suite</h3>
+              <span class="project-item-tag">Python 3 Stdlib · Active</span>
+            </div>
+            <p class="project-item-desc">
+              Modular security and forensic CLI tools written exclusively with the Python standard library to ensure auditability, zero supply-chain risk, and portability across hardened Linux hosts.
+            </p>
+            <ul class="security-list">
+              <li>
+                <code>01_ssh_log_parser.py</code> — Parses Linux <code>auth.log</code> streams via compiled regular expressions to isolate SSH brute-force attempts across valid and invalid users, extracts source IPs and timestamps, aggregates Top-5 offenders, and exports structured incident reports to <code>attacks.json</code>.
+              </li>
+              <li>
+                <code>02_hash_integrity.py</code> — Streaming SHA-256 file integrity verifier processing files in 64 KB blocks (<code>MAXCHUNK = 65536</code>) with strict 64-character hex digest validation and exit-code signaling for tamper detection and baseline auditing.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span class="tech-tag">Python 3 (Stdlib)</span>
+              <span class="tech-tag">Regex Log Forensics</span>
+              <span class="tech-tag">SHA-256 Streaming</span>
+              <span class="tech-tag">JSON Incident Reporting</span>
+              <span class="tech-tag">Linux auth.log</span>
+            </div>
+            <div style="margin-top: 18px;">
+              <a class="btn btn-secondary" style="font-size: 0.82rem; padding: 7px 14px;" href="https://github.com/kyurinn/cyber-ai-portfolio" target="_blank" rel="noopener noreferrer">Inspect cyber-ai-portfolio on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bandit 0-33 -->
+        <article class="security-card">
+          <div>
+            <div class="project-item-top">
+              <h3 class="project-item-title">OverTheWire Bandit (0–33)</h3>
+              <span class="project-item-tag">100% Completed</span>
+            </div>
+            <p class="project-item-desc">
+              Completed all 34 levels of the Bandit wargame, practicing privilege escalation, network inspection, and Linux security primitives in constrained environments.
+            </p>
+            <ul class="security-list">
+              <li>Permission &amp; SUID binary exploitation, cron job abuse, and restricted shell escapes (<code>more</code>, <code>vi</code>, <code>.bashrc</code>, POSIX shells).</li>
+              <li>RSA SSH key authentication, raw socket communication via <code>netcat</code>, TLS inspection with <code>openssl s_client</code>, multi-layer archive forensics, and local Git tag/branch analysis.</li>
+            </ul>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">OverTheWire Bandit 0–33</span>
+            <span class="tech-tag">SUID / PrivEsc</span>
+            <span class="tech-tag">OpenSSL / Netcat</span>
+            <span class="tech-tag">SSH &amp; Git Forensics</span>
+          </div>
+        </article>
+
+        <!-- Linux Internals & Low-Level -->
+        <article class="security-card">
+          <div>
+            <div class="project-item-top">
+              <h3 class="project-item-title">Linux Internals &amp; Low-Level</h3>
+              <span class="project-item-tag">UNLP &amp; Systems Labs</span>
+            </div>
+            <p class="project-item-desc">
+              Completed <em>Linux Basics for Hackers</em> alongside in-person Cybersecurity training at UNLP and Computer Architecture coursework.
+            </p>
+            <ul class="security-list">
+              <li>Filesystem Hierarchy Standard (FHS), UGO/SUID/SGID/Sticky Bit permissions, <code>fork()</code>/<code>execve()</code> process lifecycle, and POSIX signals (<code>SIGTERM</code>, <code>SIGKILL</code>, <code>SIGHUP</code>).</li>
+              <li>User-space network diagnostics (<code>ip</code>, <code>ss</code>, <code>netstat</code>, DNS), x86 Assembly registers/pipelines, C memory &amp; pointer arithmetic, and AI governance guardrails.</li>
+            </ul>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">Linux / POSIX</span>
+            <span class="tech-tag">C / x86 Assembly</span>
+            <span class="tech-tag">TCP/IP &amp; Sockets</span>
+            <span class="tech-tag">UNLP Cybersecurity</span>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- SECTION: SELECTED WORK -->
     <section class="section" id="work">
       <div class="section-header">
-        <span class="section-label">Selected Work</span>
+        <span class="section-label">Production &amp; AppSec</span>
         <h2 class="section-heading">Systems in Production</h2>
       </div>
 
@@ -86,7 +181,7 @@
         </div>
 
         <p class="case-summary">
-          Sole full-time developer and CTO for 1.5 years. Engineered and maintained a cross-platform learning platform from ground zero to production, supporting 800+ active university students through weekly zero-downtime releases.
+          Sole full-time developer and CTO for 1.5 years. Engineered, hardened, and operated a cross-platform learning ecosystem from zero to production, supporting 800+ active university students through weekly zero-downtime releases.
         </p>
 
         <!-- Stat Grid -->
@@ -112,27 +207,27 @@
         <!-- 4 Architecture Pillars -->
         <div class="pillars">
           <div class="pillar">
-            <div class="pillar-title">Multi-Platform Fleet &amp; IAP</div>
+            <div class="pillar-title">Multi-Tenant Isolation &amp; Auth</div>
+            <p class="pillar-text">
+              Express router-level authorization guards structurally eliminating cross-tenant IDOR vulnerabilities. Timing-safe password comparison with precomputed dummy hashes preventing username enumeration via latency analysis.
+            </p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">Multi-Platform Fleet &amp; IAP Security</div>
             <p class="pillar-text">
               Native apps on iOS (App Store) and Android (Google Play) using React Native / Expo, student web app, and desktop client. Server-side receipt validation against Apple App Store Server API and Google Play Developer API.
             </p>
           </div>
           <div class="pillar">
-            <div class="pillar-title">Multi-Tenant Isolation &amp; Auth</div>
+            <div class="pillar-title">Database Hardening &amp; CI Rigor</div>
             <p class="pillar-text">
-              Express router-level guards structurally eliminating cross-tenant IDOR vulnerabilities. Timing-safe password comparison with precomputed dummy hashes preventing username enumeration via latency analysis.
+              74 idempotent migrations with ESR compound indexes and <code>autoIndex</code> disabled in production. Isolated dev/staging/prod environments with over 3,000 automated Jest tests in GitHub Actions guarding every release.
             </p>
           </div>
           <div class="pillar">
             <div class="pillar-title">B2B &amp; LMS Integrations</div>
             <p class="pillar-text">
               Institutional portal for university professors with bidirectional integrations for Google Classroom API and Moodle LMS course and roster synchronization.
-            </p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-title">Database Performance &amp; CI Rigor</div>
-            <p class="pillar-text">
-              74 idempotent migrations with ESR compound indexes and autoIndex disabled in production. Over 3,000 automated Jest tests executed in CI guarding every release.
             </p>
           </div>
         </div>
@@ -164,17 +259,18 @@
         <article class="project-item">
           <div class="project-item-top">
             <h3 class="project-item-title">Enterprise Architecture: TyE Express</h3>
-            <span class="project-item-tag">Agentify · .NET &amp; Enterprise</span>
+            <span class="project-item-tag">Agentify · .NET &amp; Security</span>
           </div>
           <p class="project-item-desc">
-            Deep architectural analysis and technical mapping of a 25-project corporate travel &amp; expense platform (.NET Framework 4.7.2, .NET 6/8, SQL Server, Azure). Traced OWIN OAuth2/JWT &amp; SAML SSO pipelines, Stored Procedures via Enterprise Library 5, async Azure WebJobs/Queues for OCR, PCI-DSS card encryption, and SAP/Bejerman ERP integrations.
+            Deep architectural analysis and security flow tracing across a 25-project corporate travel &amp; expense platform (.NET Framework 4.7.2, .NET 6/8, ASP.NET Web Forms/Web API, SQL Server, Azure). Audited OWIN OAuth2/JWT &amp; SAML SSO pipelines, Stored Procedures via Enterprise Library 5.0, async Azure WebJobs/Queues for OCR, PCI-DSS card encryption, and SAP/Bejerman ERP integrations.
           </p>
           <div class="tech-tags">
             <span class="tech-tag">C# / .NET</span>
-            <span class="tech-tag">OWIN / OAuth2 / SAML</span>
+            <span class="tech-tag">OWIN / OAuth2 / JWT</span>
+            <span class="tech-tag">SAML SSO</span>
+            <span class="tech-tag">PCI-DSS Encryption</span>
             <span class="tech-tag">SQL Server (SPs)</span>
             <span class="tech-tag">Azure WebJobs &amp; Queues</span>
-            <span class="tech-tag">.NET MAUI</span>
           </div>
         </article>
 
@@ -182,38 +278,18 @@
         <article class="project-item">
           <div class="project-item-top">
             <h3 class="project-item-title">Agentic Learning Engine</h3>
-            <span class="project-item-tag">Applied AI &amp; Architecture</span>
+            <span class="project-item-tag">Applied AI &amp; Guardrails</span>
           </div>
           <p class="project-item-desc">
-            Production AI pipelines engineered with deterministic JSON schema validation, anti-hallucination guardrails, and active recall scheduling (FSRS) for adaptive academic study.
+            Deterministic AI pipelines engineered with strict JSON schema validation, anti-hallucination guardrails, state persistence, and active recall scheduling (FSRS) for technical mastery and adversarial prompt resilience.
           </p>
           <div class="tech-tags">
             <span class="tech-tag">Gemini API</span>
-            <span class="tech-tag">Claude</span>
-            <span class="tech-tag">JSON Schema</span>
+            <span class="tech-tag">Claude Code</span>
+            <span class="tech-tag">JSON Schema Validation</span>
+            <span class="tech-tag">AI Guardrails</span>
             <span class="tech-tag">FSRS Scheduling</span>
-            <span class="tech-tag">Python</span>
-          </div>
-        </article>
-
-        <!-- Project 4: Systems & Security Labs -->
-        <article class="project-item">
-          <div class="project-item-top">
-            <h3 class="project-item-title">Systems &amp; Security Labs</h3>
-            <span class="project-item-tag">Low-Level &amp; Forensics</span>
-          </div>
-          <p class="project-item-desc">
-            Completed OverTheWire Bandit (Levels 0–20) covering RSA SSH auth, OpenSSL TLS, netcat sockets, SUID binary exploitation, and multi-layer archive forensics, alongside modular C and Python tooling for log analysis and integrity verification.
-          </p>
-          <div class="tech-tags">
-            <span class="tech-tag">Linux / POSIX</span>
-            <span class="tech-tag">OverTheWire Bandit (0–20)</span>
-            <span class="tech-tag">C / Python 3</span>
-            <span class="tech-tag">OpenSSL / Sockets</span>
-            <span class="tech-tag">SHA-256</span>
-          </div>
-          <div style="margin-top: 16px;">
-            <a class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px 14px;" href="https://github.com/kyurinn" target="_blank" rel="noopener noreferrer">View Repositories on GitHub ↗</a>
+            <span class="tech-tag">Python 3</span>
           </div>
         </article>
 
@@ -229,23 +305,23 @@
 
       <div class="story-block">
         <article class="story-card">
-          <h3 class="story-card-title">18 Months in the Startup Trenches</h3>
+          <h3 class="story-card-title">Production Ownership &amp; AppSec</h3>
           <p class="story-card-text">
-            Taking OrbitUp from zero to a live product serving hundreds of daily university students taught me real production engineering. As the sole full-time developer and CTO, I managed five client surfaces, tackled database migrations, and validated the business through programs like <strong>NAVES at IAE Business School</strong> and <strong>Usina de Ideas (UNLP)</strong>.
+            Running OrbitUp from zero to 800+ daily students meant owning uptime, auth boundaries, and database integrity under real traffic. Eliminating IDOR paths, enforcing timing-safe auth, and guarding deployments with 3,000+ CI tests shaped how I think about defensive engineering.
           </p>
         </article>
 
         <article class="story-card">
           <h3 class="story-card-title">Foundations from the Silicon Up</h3>
           <p class="story-card-text">
-            I chose Computer Engineering at Universidad Nacional de La Plata to build foundational depth: Von Neumann architecture, x86 assembly, registers, instruction pipelines, and memory hierarchies. Understanding how the operating system handles virtual memory, page tables, and POSIX signals directly informs how I design resilient software.
+            Studying Computer Engineering at UNLP gives me low-level depth: Von Neumann architecture, x86 assembly, registers, memory hierarchies, C pointers, and POSIX process/signal internals. Understanding the OS and hardware layer is mandatory for real security work.
           </p>
         </article>
 
         <article class="story-card">
-          <h3 class="story-card-title">Enterprise Systems &amp; Security Focus</h3>
+          <h3 class="story-card-title">Enterprise Auditing &amp; AI Security</h3>
           <p class="story-card-text">
-            Bridging startup execution with enterprise architecture (.NET, SQL Server, Azure async pipelines) and low-level security: Linux internals, network protocol analysis, wargame labs, and applied AI systems built under strict deterministic constraints.
+            Bridging startup execution with enterprise architecture (.NET, SQL Server, OAuth2/SAML, PCI-DSS) and hands-on security labs: Linux wargames, Python forensic utilities, and deterministic AI pipelines aligned with cloud security &amp; compliance practices.
           </p>
         </article>
       </div>
@@ -255,51 +331,51 @@
     <section class="section" id="stack">
       <div class="section-header">
         <span class="section-label">Toolbox</span>
-        <h2 class="section-heading">Technologies</h2>
+        <h2 class="section-heading">Security &amp; Engineering Stack</h2>
       </div>
 
       <div class="stack-grid">
         <div class="stack-group">
+          <div class="stack-group-title">Security, Auth &amp; Forensics</div>
+          <div class="stack-list">
+            <div class="stack-entry"><span>AppSec (IDOR, Timing-Safe Auth)</span><span class="meta">Production Hardening</span></div>
+            <div class="stack-entry"><span>OWIN OAuth2 / JWT &amp; SAML SSO</span><span class="meta">Identity Pipelines</span></div>
+            <div class="stack-entry"><span>PCI-DSS &amp; Server-Side IAP</span><span class="meta">Validation / Crypto</span></div>
+            <div class="stack-entry"><span>Log &amp; SHA-256 Integrity Forensics</span><span class="meta">Python Stdlib</span></div>
+            <div class="stack-entry"><span>OpenSSL, Netcat &amp; SSH Keys</span><span class="meta">Protocol Tooling</span></div>
+          </div>
+        </div>
+
+        <div class="stack-group">
           <div class="stack-group-title">Systems &amp; Low-Level</div>
           <div class="stack-list">
-            <div class="stack-entry"><span>Linux (POSIX, FHS, Bash)</span><span class="meta">Core OS</span></div>
+            <div class="stack-entry"><span>Linux (POSIX, FHS, UGO/SUID, Bash)</span><span class="meta">Core OS</span></div>
             <div class="stack-entry"><span>C / C++</span><span class="meta">Memory / Pointers</span></div>
             <div class="stack-entry"><span>Assembly x86</span><span class="meta">Architecture</span></div>
-            <div class="stack-entry"><span>TCP/IP, OpenSSL &amp; Netcat</span><span class="meta">Networking</span></div>
-            <div class="stack-entry"><span>OverTheWire Bandit (0–20)</span><span class="meta">Security Labs</span></div>
+            <div class="stack-entry"><span>TCP/IP, ip / ss / netstat</span><span class="meta">Networking</span></div>
+            <div class="stack-entry"><span>OverTheWire Bandit (0–33)</span><span class="meta">100% Completed</span></div>
           </div>
         </div>
 
         <div class="stack-group">
-          <div class="stack-group-title">Software &amp; Enterprise</div>
+          <div class="stack-group-title">Backend, Enterprise &amp; Data</div>
           <div class="stack-list">
-            <div class="stack-entry"><span>TypeScript / JavaScript</span><span class="meta">Fullstack</span></div>
-            <div class="stack-entry"><span>Node.js / Express</span><span class="meta">Backend APIs</span></div>
+            <div class="stack-entry"><span>Node.js / Express &amp; TypeScript</span><span class="meta">Production APIs</span></div>
             <div class="stack-entry"><span>C# / .NET (4.7.2 &amp; .NET 8)</span><span class="meta">Enterprise</span></div>
-            <div class="stack-entry"><span>React &amp; React Native (Expo)</span><span class="meta">Web &amp; Mobile</span></div>
-            <div class="stack-entry"><span>SQL Server &amp; MongoDB</span><span class="meta">ACID &amp; NoSQL</span></div>
-          </div>
-        </div>
-
-        <div class="stack-group">
-          <div class="stack-group-title">Cloud, DevOps &amp; Data</div>
-          <div class="stack-list">
-            <div class="stack-entry"><span>Azure (Queues, Blob, WebJobs)</span><span class="meta">Enterprise Cloud</span></div>
-            <div class="stack-entry"><span>Railway &amp; Vercel</span><span class="meta">Deployments</span></div>
+            <div class="stack-entry"><span>SQL Server (SPs) &amp; MongoDB</span><span class="meta">ACID &amp; NoSQL</span></div>
             <div class="stack-entry"><span>Redis &amp; Docker</span><span class="meta">Cache / Containers</span></div>
-            <div class="stack-entry"><span>CI/CD (GitHub Actions, Jest)</span><span class="meta">+3,000 Tests</span></div>
-            <div class="stack-entry"><span>Sentry</span><span class="meta">Telemetry</span></div>
+            <div class="stack-entry"><span>React &amp; React Native (Expo)</span><span class="meta">Web &amp; Mobile</span></div>
           </div>
         </div>
 
         <div class="stack-group">
-          <div class="stack-group-title">Applied AI &amp; Languages</div>
+          <div class="stack-group-title">Cloud, CI/CD &amp; Applied AI</div>
           <div class="stack-list">
-            <div class="stack-entry"><span>Gemini API &amp; Claude</span><span class="meta">LLM Pipelines</span></div>
-            <div class="stack-entry"><span>Structured JSON Schemas</span><span class="meta">Reliability</span></div>
-            <div class="stack-entry"><span>Python 3</span><span class="meta">Scripting / Data</span></div>
-            <div class="stack-entry"><span>Java (OOP), Pascal &amp; PHP</span><span class="meta">Core Languages</span></div>
-            <div class="stack-entry"><span>Neovim &amp; Git Workflows</span><span class="meta">Tooling</span></div>
+            <div class="stack-entry"><span>AWS AI Security &amp; Governance</span><span class="meta">Compliance</span></div>
+            <div class="stack-entry"><span>Azure (WebJobs, Queues, Blob)</span><span class="meta">Enterprise Cloud</span></div>
+            <div class="stack-entry"><span>CI/CD (GitHub Actions, Jest)</span><span class="meta">+3,000 Tests</span></div>
+            <div class="stack-entry"><span>Railway, Vercel &amp; Sentry</span><span class="meta">Infra &amp; Telemetry</span></div>
+            <div class="stack-entry"><span>Claude Code &amp; Gemini API</span><span class="meta">Deterministic AI</span></div>
           </div>
         </div>
       </div>
@@ -315,10 +391,10 @@
       <div class="cert-list">
         <div class="cert-row">
           <div class="cert-main">
-            <span class="cert-title">NAVES 2026 Finalist</span>
-            <span class="cert-meta">IAE Business School · Universidad Austral (2026)</span>
+            <span class="cert-title">Security, Compliance &amp; Governance for AI Solutions</span>
+            <span class="cert-meta">Amazon Web Services · AWS Training &amp; Certification (2026)</span>
           </div>
-          <a class="cert-link" href="./assets/certificates/finalist-naves-2026.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
+          <a class="cert-link" href="./assets/certificates/aws-ai-security-governance.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
         </div>
 
         <div class="cert-row">
@@ -327,14 +403,6 @@
             <span class="cert-meta">Amazon Web Services · AWS Training &amp; Certification (2026)</span>
           </div>
           <a class="cert-link" href="./assets/certificates/aws-ai-practitioner.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
-        </div>
-
-        <div class="cert-row">
-          <div class="cert-main">
-            <span class="cert-title">Security, Compliance &amp; Governance for AI Solutions</span>
-            <span class="cert-meta">Amazon Web Services · AWS Training &amp; Certification (2026)</span>
-          </div>
-          <a class="cert-link" href="./assets/certificates/aws-ai-security-governance.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
         </div>
 
         <div class="cert-row">
@@ -352,6 +420,14 @@
           </div>
           <a class="cert-link" href="./assets/certificates/c-programming.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
         </div>
+
+        <div class="cert-row">
+          <div class="cert-main">
+            <span class="cert-title">NAVES 2026 Finalist</span>
+            <span class="cert-meta">IAE Business School · Universidad Austral (2026)</span>
+          </div>
+          <a class="cert-link" href="./assets/certificates/finalist-naves-2026.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
+        </div>
       </div>
     </section>
 
@@ -360,14 +436,14 @@
       <div class="contact-box">
         <h2 class="contact-headline">Contact</h2>
         <p class="contact-text">
-          Available for technical projects, systems engineering, and collaborative work.
+          Available for cybersecurity, application security, systems engineering, and technical collaboration.
         </p>
 
         <div class="contact-grid">
-          <a class="contact-btn" href="mailto:mateo.cioppa1@gmail.com?subject=Hello">
+          <a class="contact-btn" href="mailto:kyurinn@proton.me?subject=Hello">
             <div>
               <span class="label">Email</span>
-              <span class="val">mateo.cioppa1@gmail.com</span>
+              <span class="val">kyurinn@proton.me</span>
             </div>
             <span class="arrow">↗</span>
           </a>
@@ -388,10 +464,10 @@
             <span class="arrow">↗</span>
           </a>
 
-          <a class="contact-btn" href="./cv.html" target="_blank" rel="noopener noreferrer">
+          <a class="contact-btn" href="./cv-cyber.html" target="_blank" rel="noopener noreferrer">
             <div>
               <span class="label">Resume</span>
-              <span class="val">Open CV</span>
+              <span class="val">Open Cyber CV</span>
             </div>
             <span class="arrow">↗</span>
           </a>
@@ -402,7 +478,7 @@
     <!-- Footer -->
     <footer class="footer">
       <div>© <span id="year"></span> Mateo Cioppa</div>
-      <div>La Plata / Buenos Aires, Argentina</div>
+      <div>Buenos Aires / La Plata, Argentina</div>
     </footer>
 
   </main>

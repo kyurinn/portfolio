@@ -69,10 +69,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // 5. Natural Human Typewriter Line
   const typeTarget = document.getElementById("type-line-text");
   const phrases = [
-    "Computer Engineering student @ UNLP",
-    "18 months building & shipping OrbitUp",
-    "Exploring Linux internals & low-level security",
-    "Designing constrained, robust AI pipelines"
+    "Cybersecurity, AppSec & Linux Systems · UNLP",
+    "18 months architecting & securing OrbitUp (800+ users)",
+    "Python defensive tooling & OverTheWire Bandit (0–33)",
+    "Enterprise .NET security analysis & AI-native engineering"
   ];
 
   if (typeTarget) {
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Wireframe Icosahedron Background (emerald, ambient)
+  // 7. Wireframe Icosahedron Background (monochrome, ambient)
   const world = document.getElementById("world");
   if (!world || typeof window.THREE === "undefined") return;
 
@@ -141,25 +141,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const icoGeo = new THREE.IcosahedronGeometry(1.5, 1);
   const wireMat = new THREE.LineBasicMaterial({
-    color: 0x10b981,
+    color: 0xe4e4e7,
     transparent: true,
-    opacity: 0.14
+    opacity: 0.12
   });
   const wireMesh = new THREE.LineSegments(new THREE.WireframeGeometry(icoGeo), wireMat);
   ambientGroup.add(wireMesh);
 
   const nodeMat = new THREE.PointsMaterial({
-    color: 0x10b981,
+    color: 0xffffff,
     size: 0.03,
     transparent: true,
-    opacity: 0.45
+    opacity: 0.4
   });
   const nodes = new THREE.Points(icoGeo, nodeMat);
   ambientGroup.add(nodes);
 
   const ringGeo = new THREE.RingGeometry(2.2, 2.21, 64);
   const ringMat = new THREE.MeshBasicMaterial({
-    color: 0x10b981,
+    color: 0xa1a1aa,
     side: THREE.DoubleSide,
     transparent: true,
     opacity: 0.07
