@@ -66,6 +66,11 @@
     break-inside: avoid;
   }
   .box.dashed { border-style: dashed; border-width: 1.2pt; border-color: #888; }
+  .box.highlight {
+    border: 1pt solid #c4c4c4;
+    border-left: 3.2pt solid #222;
+    background: #f7f7f7;
+  }
   .box h2 {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700; font-size: 13.8pt; color: #111;
@@ -107,7 +112,7 @@
   </div>
 
   <div class="skills-lines">
-    <p><b>Security &amp; Systems:</b> Linux · Python · C · x86 Assembly · AppSec (IDOR, Auth, OAuth2/JWT, SAML) · Log &amp; Hash Forensics · Docker · Git · CI/CD</p>
+    <p><b>Security &amp; Systems:</b> Linux · Python · C · x86 Assembly · Nmap · Wireshark · Metasploit · Aircrack-ng · hcxtools · AppSec (IDOR, OAuth2/JWT, SAML) · Docker · Git · CI/CD</p>
     <p><b>Stack &amp; Cloud:</b> TypeScript · JavaScript · CSS · HTML · Node.js · C# / .NET · SQL Server · MongoDB · Redis · Azure · Claude Code · Gemini API · Codex · Cursor</p>
   </div>
 
@@ -131,11 +136,11 @@
     </div>
   </div>
 
-  <div class="box">
+  <div class="box highlight">
     <h2>Security Projects &amp; Labs</h2>
 
     <div class="entry">
-      <div class="entry-head"><span class="company">GitHub ·</span> <span class="role"><a href="https://github.com/kyurinn/cyber-ai-portfolio">cyber-ai-portfolio</a></span> <span class="meta">2026 - Present / Python</span></div>
+      <div class="entry-head"><span class="company">GitHub ·</span> <span class="role"><a href="https://github.com/kyurinn/cyber-portfolio">cyber-portfolio</a></span> <span class="meta">2026 - Present / Python</span></div>
       <ul>
         <li>Zero-dependency defensive tools: SSH auth.log brute-force parser with JSON reporting (01_ssh_log_parser.py) and SHA-256 file integrity verifier (02_hash_integrity.py).</li>
       </ul>
