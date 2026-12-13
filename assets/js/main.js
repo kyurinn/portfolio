@@ -226,6 +226,28 @@ document.addEventListener("DOMContentLoaded", () => {
         "  22    /tcp  open   ssh",
         "  443   /tcp  open   https"
       ].join("\n")
+    },
+    http: {
+      cmd: "python3 python/05_http_security_auditor.py https://mateocioppa.vercel.app",
+      out: [
+        "[*] Target : https://mateocioppa.vercel.app (HTTP 200)",
+        "[*] Score  : 100/100 (Grade A+)",
+        "[+] TLS    : TLSv1.3 | CN=*.vercel.app",
+        "  [PASS] strict-transport-security    max-age=63072000; includeSubDomains; preload",
+        "  [PASS] content-security-policy      default-src 'self'; script-src 'self' https://cdnjs...",
+        "  [PASS] x-frame-options              DENY",
+        "  [PASS] x-content-type-options       nosniff",
+        "  [PASS] referrer-policy              strict-origin-when-cross-origin"
+      ].join("\n")
+    },
+    entropy: {
+      cmd: "python3 python/06_password_entropy.py --password \"Correct-Horse-Battery-99!\"",
+      out: [
+        "Length       : 25 chars",
+        "Pool Size (R): 94 (lowercase, uppercase, digits, symbols)",
+        "Entropy (H)  : 163.86 bits",
+        "Verdict      : Very Strong"
+      ].join("\n")
     }
   });
 

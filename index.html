@@ -7,6 +7,12 @@
   <meta name="description" content="Computer Engineering student at UNLP. Cybersecurity, AppSec, Linux internals, zero-dependency Python security tooling, and former CTO at OrbitUp." />
   <meta name="theme-color" content="#080809" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta property="og:title" content="Mateo Cioppa — Cybersecurity, Systems &amp; Software Engineering" />
+  <meta property="og:description" content="Computer Engineering student at UNLP. AppSec, Linux internals, zero-dependency Python security CLI suite, and former CTO at OrbitUp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mateocioppa.vercel.app/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -99,8 +105,8 @@
           <div class="hero-metric-label">OverTheWire Bandit (0–33) &amp; Natas (0–33)</div>
         </div>
         <div class="hero-metric">
-          <div class="hero-metric-val">4 Tools</div>
-          <div class="hero-metric-label">Python stdlib CLI suite + unittest CI</div>
+          <div class="hero-metric-val">6 Tools</div>
+          <div class="hero-metric-label">Python stdlib CLI suite + 14 unit tests</div>
         </div>
       </div>
     </section>
@@ -139,6 +145,12 @@
               <li>
                 <code>04_fast_port_scanner.py</code> — Multithreaded TCP connect scanner (<code>socket</code> + <code>ThreadPoolExecutor</code>) supporting custom ranges, service lookup, optional banner grabbing, and JSON reports.
               </li>
+              <li>
+                <code>05_http_security_auditor.py</code> — HTTP defensive header &amp; TLS certificate auditor scoring HSTS, CSP, XFO, XCTO, Referrer-Policy, Permissions-Policy, and COOP (<code>A+</code>–<code>F</code>).
+              </li>
+              <li>
+                <code>06_password_entropy.py</code> — Password search-space entropy evaluator (<code>H = L · log2(R)</code>) with character-class analysis and hidden <code>getpass</code> input.
+              </li>
             </ul>
 
             <!-- Interactive CLI Terminal Preview -->
@@ -149,6 +161,8 @@
                   <button class="cli-tab" type="button" data-cli-tab="hash">02 hash_integrity</button>
                   <button class="cli-tab" type="button" data-cli-tab="subnet">03 subnet_calc</button>
                   <button class="cli-tab" type="button" data-cli-tab="scan">04 port_scanner</button>
+                  <button class="cli-tab" type="button" data-cli-tab="http">05 http_auditor</button>
+                  <button class="cli-tab" type="button" data-cli-tab="entropy">06 pw_entropy</button>
                 </div>
                 <button class="cli-copy" type="button" id="cli-copy-btn">Copy cmd</button>
               </div>
@@ -172,9 +186,9 @@ Top users:
               <span class="tech-tag">Python 3 (Stdlib)</span>
               <span class="tech-tag">Regex Log Forensics</span>
               <span class="tech-tag">SHA-256 Streaming</span>
-              <span class="tech-tag">CIDR / ipaddress</span>
-              <span class="tech-tag">Concurrent TCP Sockets</span>
-              <span class="tech-tag">unittest + CI</span>
+              <span class="tech-tag">CIDR &amp; TCP Sockets</span>
+              <span class="tech-tag">HTTP / TLS Auditing</span>
+              <span class="tech-tag">unittest CI (14/14)</span>
             </div>
             <div class="case-links security-card-links">
               <a class="btn btn-secondary btn-sm" href="https://github.com/kyurinn/cyber-portfolio" target="_blank" rel="noopener noreferrer">Inspect cyber-portfolio ↗</a>
@@ -199,11 +213,17 @@ Top users:
               <li><b>Hack The Box:</b> Completed <b>13/13 Starting Point</b> machines across Foundations, Fundamental Exploitation &amp; Multi-Step PrivEsc (SMB, FTP, Redis, S3, Responder/NTLM, SQLi, Log4j).</li>
             </ul>
           </div>
-          <div class="tech-tags">
-            <span class="tech-tag">Bandit 0–33 &amp; Natas 0–33</span>
-            <span class="tech-tag">HTB Starting Point (13/13)</span>
-            <span class="tech-tag">THM AoC 2026 (Days 2–12)</span>
-            <span class="tech-tag">Prompt Injection &amp; AppSec</span>
+          <div class="security-card-foot">
+            <div class="tech-tags">
+              <span class="tech-tag">Bandit 0–33 &amp; Natas 0–33</span>
+              <span class="tech-tag">HTB Starting Point (13/13)</span>
+              <span class="tech-tag">THM AoC 2026 (Days 2–12)</span>
+              <span class="tech-tag">Prompt Injection &amp; AppSec</span>
+            </div>
+            <div class="case-links security-card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/kyurinn/cyber-portfolio/blob/master/writeups/overthewire-natas.md" target="_blank" rel="noopener noreferrer">Natas 0–33 Writeup ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/kyurinn/cyber-portfolio/blob/master/writeups/tryhackme-aoc-2026.md" target="_blank" rel="noopener noreferrer">AoC 2026 Notes ↗</a>
+            </div>
           </div>
         </article>
 
@@ -417,7 +437,7 @@ Top users:
             <div class="stack-entry"><span>Nmap, Wireshark, tcpdump &amp; Metasploit</span><span class="meta">Recon &amp; BPF Analysis</span></div>
             <div class="stack-entry"><span>Aircrack-ng Suite &amp; hcxtools</span><span class="meta">Wireless Auditing</span></div>
             <div class="stack-entry"><span>OWIN OAuth2 / JWT &amp; SAML SSO</span><span class="meta">Identity Pipelines</span></div>
-            <div class="stack-entry"><span>Log, Hash, CIDR &amp; Port CLI Suite</span><span class="meta">Python Stdlib + CI</span></div>
+            <div class="stack-entry"><span>Log, Hash, Port, HTTP &amp; Entropy CLI</span><span class="meta">6 Python Stdlib Tools</span></div>
           </div>
         </div>
 
