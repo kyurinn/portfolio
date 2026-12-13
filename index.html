@@ -3,15 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mateo Cioppa — Cybersecurity, Systems &amp; Software Engineer</title>
-  <meta name="description" content="Computer Engineering student at UNLP. Cybersecurity, AppSec, Linux internals, defensive Python tooling, and former CTO at OrbitUp." />
+  <title>Mateo Cioppa — Cybersecurity, Systems &amp; Software Engineering</title>
+  <meta name="description" content="Computer Engineering student at UNLP. Cybersecurity, AppSec, Linux internals, zero-dependency Python security tooling, and former CTO at OrbitUp." />
+  <meta name="theme-color" content="#080809" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/main.css" />
+  <script src="./assets/js/boot.js"></script>
 </head>
 <body>
-  <!-- Ambient Three.js Background Canvas -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- Reading Progress & Ambient Layers -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <div id="world" aria-hidden="true"></div>
 
   <!-- Header -->
@@ -37,15 +44,20 @@
         <a class="action-pill" href="./cv-cyber.html" target="_blank" rel="noopener noreferrer">CV ↗</a>
       </div>
 
-      <button class="menu-toggle" id="menu-btn" aria-label="Toggle navigation">Menu</button>
+      <button class="menu-toggle" id="menu-btn" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
     </div>
   </header>
 
   <!-- Main Content Container -->
-  <main class="container">
+  <main class="container" id="main-content">
 
     <!-- HERO SECTION -->
     <section class="hero" id="hero">
+      <div class="hero-badge-live">
+        <span class="status-dot"></span>
+        <span>Open to Jr SOC · AppSec · Linux Sysadmin · AI Integration roles</span>
+      </div>
+
       <div class="hero-meta">
         <span>Cybersecurity &amp; Systems</span>
         <span>/</span>
@@ -59,7 +71,7 @@
       </h1>
 
       <p class="hero-bio">
-        Cybersecurity &amp; Systems Engineer based in Argentina. Former Co-founder &amp; CTO at OrbitUp, where I spent 18 months architecting, securing, and operating multi-tenant production systems serving 800+ university students. Currently studying Computer Engineering at UNLP with a focus on AppSec, Linux internals, defensive Python tooling, and low-level systems.
+        Computer Engineering student at UNLP focused on <em>Cybersecurity, AppSec, and Linux Systems</em>. Previously Co-founder &amp; CTO at OrbitUp, where I spent 18 months architecting, securing, and operating multi-tenant production systems serving 800+ university students. I pair production engineering discipline with low-level systems fundamentals and zero-dependency defensive tooling.
       </p>
 
       <div class="hero-status-line">
@@ -72,94 +84,148 @@
         <a class="btn btn-secondary" href="https://github.com/kyurinn/cyber-portfolio" target="_blank" rel="noopener noreferrer">cyber-portfolio ↗</a>
         <a class="btn btn-secondary" href="./cv-cyber.html" target="_blank" rel="noopener noreferrer">Open CV ↗</a>
       </div>
+
+      <div class="hero-metrics reveal">
+        <div class="hero-metric">
+          <div class="hero-metric-val">800+</div>
+          <div class="hero-metric-label">Active students on OrbitUp multi-tenant prod</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-val">3,000+</div>
+          <div class="hero-metric-label">Automated Jest CI tests guarding releases</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-val">68 / 68</div>
+          <div class="hero-metric-label">OverTheWire Bandit (0–33) &amp; Natas (0–33)</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-val">4 Tools</div>
+          <div class="hero-metric-label">Python stdlib CLI suite + unittest CI</div>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION: CYBERSECURITY & DEFENSIVE TOOLING -->
     <section class="section" id="security">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Cybersecurity &amp; Forensics</span>
         <h2 class="section-heading">Defensive Tooling &amp; Labs</h2>
         <p class="section-subtext">
-          Hands-on security engineering built on zero-dependency Python tooling, POSIX/Linux internals, and wargame labs.
+          Hands-on security engineering built on zero-dependency Python tooling, POSIX/Linux internals, and verified offensive/defensive lab writeups.
         </p>
       </div>
 
       <div class="security-grid">
         <!-- Featured Security Repo -->
-        <article class="security-card featured">
+        <article class="security-card featured reveal">
           <div>
             <div class="project-item-top">
-              <h3 class="project-item-title">cyber-portfolio · Defensive Python Suite</h3>
-              <span class="project-item-tag">Python 3 Stdlib · Active</span>
+              <h3 class="project-item-title">cyber-portfolio · Stdlib Security CLI Suite</h3>
+              <span class="project-item-tag">Python 3 Stdlib · unittest CI</span>
             </div>
             <p class="project-item-desc">
-              Modular security and forensic CLI tools written exclusively with the Python standard library to ensure auditability, zero supply-chain risk, and portability across hardened Linux hosts.
+              Modular forensic, cryptographic, and networking CLI utilities written exclusively with the Python standard library for auditability, zero supply-chain exposure, and portability across hardened Linux hosts. Validated with a <code>unittest</code> suite and GitHub Actions CI.
             </p>
             <ul class="security-list">
               <li>
-                <code>01_ssh_log_parser.py</code> — Parses Linux <code>auth.log</code> streams via compiled regular expressions to isolate SSH brute-force attempts across valid and invalid users, extracts source IPs and timestamps, aggregates Top-5 offenders, and exports structured incident reports to <code>attacks.json</code>.
+                <code>01_ssh_log_parser.py</code> — Regex-driven Linux <code>auth.log</code> parser isolating SSH brute-force attempts across valid/invalid users, ranking Top-5 source IPs &amp; usernames, and exporting structured incident JSON (<code>attacks.json</code>).
               </li>
               <li>
-                <code>02_hash_integrity.py</code> — Streaming SHA-256 file integrity verifier processing files in 64 KB blocks (<code>MAXCHUNK = 65536</code>) with strict 64-character hex digest validation and exit-code signaling for tamper detection and baseline auditing.
+                <code>02_hash_integrity.py</code> — Streaming SHA-256 integrity verifier processing artifacts in 64 KB chunks (<code>MAXCHUNK = 65536</code>) with strict 64-character hex validation and exit-code signaling.
+              </li>
+              <li>
+                <code>03_subnet_calculator.py</code> — IPv4/IPv6 CIDR boundary calculator (<code>ipaddress</code>) computing network, netmask, wildcard, broadcast, usable host range, RFC 3021 links, and JSON output.
+              </li>
+              <li>
+                <code>04_fast_port_scanner.py</code> — Multithreaded TCP connect scanner (<code>socket</code> + <code>ThreadPoolExecutor</code>) supporting custom ranges, service lookup, optional banner grabbing, and JSON reports.
               </li>
             </ul>
+
+            <!-- Interactive CLI Terminal Preview -->
+            <div class="cli-terminal" aria-label="Interactive CLI output preview">
+              <div class="cli-bar">
+                <div class="cli-tabs">
+                  <button class="cli-tab active" type="button" data-cli-tab="ssh">01 ssh_log_parser</button>
+                  <button class="cli-tab" type="button" data-cli-tab="hash">02 hash_integrity</button>
+                  <button class="cli-tab" type="button" data-cli-tab="subnet">03 subnet_calc</button>
+                  <button class="cli-tab" type="button" data-cli-tab="scan">04 port_scanner</button>
+                </div>
+                <button class="cli-copy" type="button" id="cli-copy-btn">Copy cmd</button>
+              </div>
+              <div class="cli-body"><span class="cli-cmd" id="cli-cmd">python3 python/01_ssh_log_parser.py python/data/sample_auth.log</span><span class="cli-out" id="cli-out">Total failed attempts: 6
+
+Top IPs:
+  203.0.113.15       -> 3 intentos
+  198.51.100.4       -> 2 intentos
+  192.0.2.88         -> 1 intentos
+
+Top users:
+  ubuntu             -> 2 intentos
+  admin              -> 1 intentos
+  root               -> 1 intentos
+[+] Reported: attacks.json</span></div>
+            </div>
           </div>
-          <div>
+
+          <div class="security-card-foot">
             <div class="tech-tags">
               <span class="tech-tag">Python 3 (Stdlib)</span>
               <span class="tech-tag">Regex Log Forensics</span>
               <span class="tech-tag">SHA-256 Streaming</span>
-              <span class="tech-tag">JSON Incident Reporting</span>
-              <span class="tech-tag">Linux auth.log</span>
+              <span class="tech-tag">CIDR / ipaddress</span>
+              <span class="tech-tag">Concurrent TCP Sockets</span>
+              <span class="tech-tag">unittest + CI</span>
             </div>
-            <div style="margin-top: 18px;">
-              <a class="btn btn-secondary" style="font-size: 0.82rem; padding: 7px 14px;" href="https://github.com/kyurinn/cyber-portfolio" target="_blank" rel="noopener noreferrer">Inspect cyber-portfolio on GitHub ↗</a>
+            <div class="case-links security-card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/kyurinn/cyber-portfolio" target="_blank" rel="noopener noreferrer">Inspect cyber-portfolio ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/kyurinn/cyber-portfolio/tree/main/writeups" target="_blank" rel="noopener noreferrer">Read Lab Writeups ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- Bandit 0-33 -->
-        <article class="security-card">
+        <!-- Wargames & Security Labs -->
+        <article class="security-card reveal">
           <div>
             <div class="project-item-top">
-              <h3 class="project-item-title">OverTheWire Bandit (0–33)</h3>
-              <span class="project-item-tag">100% Completed</span>
+              <h3 class="project-item-title">Wargames &amp; Labs (OTW · THM · HTB)</h3>
+              <span class="project-item-tag">Linux, Crypto &amp; Web AppSec</span>
             </div>
             <p class="project-item-desc">
-              Completed all 34 levels of the Bandit wargame, practicing privilege escalation, network inspection, and Linux security primitives in constrained environments.
+              Verified offensive and defensive lab practice documented in sanitized technical writeups across OverTheWire, TryHackMe, and Hack The Box.
             </p>
             <ul class="security-list">
-              <li>Permission &amp; SUID binary exploitation, cron job abuse, and restricted shell escapes (<code>more</code>, <code>vi</code>, <code>.bashrc</code>, POSIX shells).</li>
-              <li>RSA SSH key authentication, raw socket communication via <code>netcat</code>, TLS inspection with <code>openssl s_client</code>, multi-layer archive forensics, and local Git tag/branch analysis.</li>
+              <li><b>OverTheWire:</b> Completed 100% of <b>Bandit (0–33)</b>, 100% of <b>Natas (0–33)</b> (blind/time SQLi, XOR cookies, PHP <code>unserialize()</code>, AES-ECB block splicing, Perl CGI <code>ARGV</code>, Phar deserialization), and <b>Krypton (0–3)</b> frequency analysis.</li>
+              <li><b>TryHackMe:</b> Completed Pre-Security path, OSINT/recon rooms (<code>Shodan.io</code>, <code>Google Dorking</code>, <code>OHsint</code>, <code>Metasploit</code>, <code>Hydra</code>), and <b>Advent of Cyber 2026 (Days 2–12)</b> covering Prompt Injection, Race Conditions, IDOR, and Auth Bypass.</li>
+              <li><b>Hack The Box:</b> Completed <b>13/13 Starting Point</b> machines across Foundations, Fundamental Exploitation &amp; Multi-Step PrivEsc (SMB, FTP, Redis, S3, Responder/NTLM, SQLi, Log4j).</li>
             </ul>
           </div>
           <div class="tech-tags">
-            <span class="tech-tag">OverTheWire Bandit 0–33</span>
-            <span class="tech-tag">SUID / PrivEsc</span>
-            <span class="tech-tag">OpenSSL / Netcat</span>
-            <span class="tech-tag">SSH &amp; Git Forensics</span>
+            <span class="tech-tag">Bandit 0–33 &amp; Natas 0–33</span>
+            <span class="tech-tag">HTB Starting Point (13/13)</span>
+            <span class="tech-tag">THM AoC 2026 (Days 2–12)</span>
+            <span class="tech-tag">Prompt Injection &amp; AppSec</span>
           </div>
         </article>
 
-        <!-- Linux Internals & Low-Level -->
-        <article class="security-card">
+        <!-- Linux, Networking & Low-Level -->
+        <article class="security-card reveal">
           <div>
             <div class="project-item-top">
-              <h3 class="project-item-title">Linux Internals &amp; Low-Level</h3>
-              <span class="project-item-tag">UNLP &amp; Systems Labs</span>
+              <h3 class="project-item-title">Linux, Networking &amp; Low-Level</h3>
+              <span class="project-item-tag">UNLP &amp; HCIA-Security</span>
             </div>
             <p class="project-item-desc">
-              Completed <em>Linux Basics for Hackers</em> alongside in-person Cybersecurity training at UNLP and Computer Architecture coursework.
+              Completed <em>Linux Basics for Hackers</em> and <em>Network Basics for Hackers</em> alongside UNLP Cybersecurity training and Huawei HCIA-Security V4.0 (firewall principles, NAT, security zones).
             </p>
             <ul class="security-list">
               <li>Filesystem Hierarchy Standard (FHS), UGO/SUID/SGID/Sticky Bit permissions, <code>fork()</code>/<code>execve()</code> process lifecycle, and POSIX signals (<code>SIGTERM</code>, <code>SIGKILL</code>, <code>SIGHUP</code>).</li>
-              <li>Network reconnaissance &amp; traffic analysis (<code>Nmap</code>, <code>Wireshark</code>, <code>ip</code>, <code>ss</code>, <code>netstat</code>), wireless auditing (<code>Aircrack-ng</code>, <code>hcxtools</code>), exploitation frameworks (<code>Metasploit</code>), C pointers, and x86 Assembly.</li>
+              <li>Packet capture &amp; traffic analysis (<code>Wireshark</code>, <code>tcpdump</code>, BPF filters), recon (<code>Nmap</code>, <code>ip</code>, <code>ss</code>, <code>netstat</code>), wireless auditing (<code>Aircrack-ng</code>, <code>hcxtools</code>), C pointers, and x86 Assembly.</li>
             </ul>
           </div>
           <div class="tech-tags">
             <span class="tech-tag">Linux / POSIX</span>
-            <span class="tech-tag">Nmap &amp; Wireshark</span>
-            <span class="tech-tag">Metasploit</span>
+            <span class="tech-tag">Wireshark &amp; tcpdump (BPF)</span>
+            <span class="tech-tag">Nmap &amp; Metasploit</span>
             <span class="tech-tag">Aircrack-ng &amp; hcxtools</span>
             <span class="tech-tag">C / x86 Assembly</span>
           </div>
@@ -169,13 +235,13 @@
 
     <!-- SECTION: SELECTED WORK -->
     <section class="section" id="work">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Production &amp; AppSec</span>
         <h2 class="section-heading">Systems in Production</h2>
       </div>
 
       <!-- FEATURED CASE STUDY: OrbitUp -->
-      <article class="case-study">
+      <article class="case-study reveal">
         <div class="case-top">
           <h3 class="case-title">OrbitUp Ecosystem</h3>
           <span class="case-period">18 Months Full-Cycle (2025–2026) · Co-founder &amp; CTO</span>
@@ -236,14 +302,14 @@
         <!-- Media Showcase -->
         <div class="showcase">
           <div class="showcase-header">
-            <button class="showcase-tab active" data-orbit-tab="landing">Landing Page</button>
-            <button class="showcase-tab" data-orbit-tab="app">Mobile App</button>
-            <button class="showcase-tab" data-orbit-tab="board">Dev Board</button>
+            <button class="showcase-tab active" type="button" data-orbit-tab="landing">Landing Page</button>
+            <button class="showcase-tab" type="button" data-orbit-tab="app">Mobile App</button>
+            <button class="showcase-tab" type="button" data-orbit-tab="board">Dev Board</button>
           </div>
           <div class="showcase-img-wrap">
-            <img class="showcase-img active" data-orbit-img="landing" src="./assets/img/orbitup-landing.png" alt="OrbitUp Landing Page" loading="lazy" />
-            <img class="showcase-img" data-orbit-img="app" src="./assets/img/orbitup-app.png" alt="OrbitUp Mobile App" loading="lazy" />
-            <img class="showcase-img" data-orbit-img="board" src="./assets/img/linear-board.png" alt="OrbitUp Engineering Dev Board" loading="lazy" />
+            <img class="showcase-img active" data-orbit-img="landing" src="./assets/img/orbitup-landing.png" alt="OrbitUp Landing Page" loading="lazy" decoding="async" />
+            <img class="showcase-img" data-orbit-img="app" src="./assets/img/orbitup-app.png" alt="OrbitUp Mobile App" loading="lazy" decoding="async" />
+            <img class="showcase-img" data-orbit-img="board" src="./assets/img/linear-board.png" alt="OrbitUp Engineering Dev Board" loading="lazy" decoding="async" />
           </div>
         </div>
 
@@ -257,7 +323,7 @@
       <div class="project-row">
 
         <!-- Project 2: Agentify / Enterprise Architecture -->
-        <article class="project-item">
+        <article class="project-item reveal">
           <div class="project-item-top">
             <h3 class="project-item-title">Enterprise Architecture: TyE Express</h3>
             <span class="project-item-tag">Agentify · .NET &amp; Security</span>
@@ -276,7 +342,7 @@
         </article>
 
         <!-- Project 3: Agentic Learning Engine -->
-        <article class="project-item">
+        <article class="project-item reveal">
           <div class="project-item-top">
             <h3 class="project-item-title">Agentic Learning Engine</h3>
             <span class="project-item-tag">Applied AI &amp; Guardrails</span>
@@ -299,30 +365,30 @@
 
     <!-- SECTION: BACKGROUND & STORY -->
     <section class="section" id="story">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Background</span>
         <h2 class="section-heading">Path &amp; Perspective</h2>
       </div>
 
       <div class="story-block">
-        <article class="story-card">
+        <article class="story-card reveal">
           <h3 class="story-card-title">Production Ownership &amp; AppSec</h3>
           <p class="story-card-text">
             Running OrbitUp from zero to 800+ daily students meant owning uptime, auth boundaries, and database integrity under real traffic. Eliminating IDOR paths, enforcing timing-safe auth, and guarding deployments with 3,000+ CI tests shaped how I think about defensive engineering.
           </p>
         </article>
 
-        <article class="story-card">
+        <article class="story-card reveal">
           <h3 class="story-card-title">Foundations from the Silicon Up</h3>
           <p class="story-card-text">
             Studying Computer Engineering at UNLP gives me low-level depth: Von Neumann architecture, x86 assembly, registers, memory hierarchies, C pointers, and POSIX process/signal internals. Understanding the OS and hardware layer is mandatory for real security work.
           </p>
         </article>
 
-        <article class="story-card">
+        <article class="story-card reveal">
           <h3 class="story-card-title">Enterprise Auditing &amp; AI Security</h3>
           <p class="story-card-text">
-            Bridging startup execution with enterprise architecture (.NET, SQL Server, OAuth2/SAML, PCI-DSS) and hands-on security labs: Linux wargames, Python forensic utilities, and deterministic AI pipelines aligned with cloud security &amp; compliance practices.
+            Bridging startup execution with enterprise architecture (.NET, SQL Server, OAuth2/SAML, PCI-DSS) and hands-on security labs: Linux &amp; web wargames, Python forensic utilities, and deterministic AI pipelines aligned with cloud security &amp; compliance practices.
           </p>
         </article>
       </div>
@@ -330,35 +396,44 @@
 
     <!-- SECTION: TECH STACK -->
     <section class="section" id="stack">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Toolbox</span>
         <h2 class="section-heading">Security &amp; Engineering Stack</h2>
       </div>
 
+      <div class="stack-filters reveal" role="group" aria-label="Filter stack categories">
+        <button class="stack-filter-btn active" type="button" data-stack-filter="all">All Domains</button>
+        <button class="stack-filter-btn" type="button" data-stack-filter="security">Security &amp; Forensics</button>
+        <button class="stack-filter-btn" type="button" data-stack-filter="systems">Systems &amp; Labs</button>
+        <button class="stack-filter-btn" type="button" data-stack-filter="backend">Backend &amp; Data</button>
+        <button class="stack-filter-btn" type="button" data-stack-filter="cloud">Cloud &amp; Applied AI</button>
+      </div>
+
       <div class="stack-grid">
-        <div class="stack-group">
+        <div class="stack-group reveal" data-stack-group="security">
           <div class="stack-group-title">Security, Auth &amp; Forensics</div>
           <div class="stack-list">
             <div class="stack-entry"><span>AppSec (IDOR, Timing-Safe Auth)</span><span class="meta">Production Hardening</span></div>
-            <div class="stack-entry"><span>Nmap, Wireshark &amp; Metasploit</span><span class="meta">Recon &amp; Analysis</span></div>
+            <div class="stack-entry"><span>Nmap, Wireshark, tcpdump &amp; Metasploit</span><span class="meta">Recon &amp; BPF Analysis</span></div>
             <div class="stack-entry"><span>Aircrack-ng Suite &amp; hcxtools</span><span class="meta">Wireless Auditing</span></div>
             <div class="stack-entry"><span>OWIN OAuth2 / JWT &amp; SAML SSO</span><span class="meta">Identity Pipelines</span></div>
-            <div class="stack-entry"><span>Log &amp; SHA-256 Integrity Forensics</span><span class="meta">Python Stdlib</span></div>
+            <div class="stack-entry"><span>Log, Hash, CIDR &amp; Port CLI Suite</span><span class="meta">Python Stdlib + CI</span></div>
           </div>
         </div>
 
-        <div class="stack-group">
+        <div class="stack-group reveal" data-stack-group="systems">
           <div class="stack-group-title">Systems &amp; Low-Level</div>
           <div class="stack-list">
             <div class="stack-entry"><span>Linux (POSIX, FHS, UGO/SUID, Bash)</span><span class="meta">Core OS</span></div>
             <div class="stack-entry"><span>C / C++</span><span class="meta">Memory / Pointers</span></div>
             <div class="stack-entry"><span>Assembly x86</span><span class="meta">Architecture</span></div>
             <div class="stack-entry"><span>TCP/IP, ip / ss / netstat</span><span class="meta">Networking</span></div>
-            <div class="stack-entry"><span>OverTheWire Bandit (0–33)</span><span class="meta">100% Completed</span></div>
+            <div class="stack-entry"><span>OTW Bandit (0–33) &amp; Natas (0–33)</span><span class="meta">100% Completed</span></div>
+            <div class="stack-entry"><span>HTB (13/13), THM AoC &amp; HCIA-Security</span><span class="meta">Labs &amp; NetSec</span></div>
           </div>
         </div>
 
-        <div class="stack-group">
+        <div class="stack-group reveal" data-stack-group="backend">
           <div class="stack-group-title">Backend, Enterprise &amp; Data</div>
           <div class="stack-list">
             <div class="stack-entry"><span>Node.js / Express &amp; TypeScript</span><span class="meta">Production APIs</span></div>
@@ -369,12 +444,12 @@
           </div>
         </div>
 
-        <div class="stack-group">
+        <div class="stack-group reveal" data-stack-group="cloud">
           <div class="stack-group-title">Cloud, CI/CD &amp; Applied AI</div>
           <div class="stack-list">
             <div class="stack-entry"><span>AWS AI Security &amp; Governance</span><span class="meta">Compliance</span></div>
             <div class="stack-entry"><span>Azure (WebJobs, Queues, Blob)</span><span class="meta">Enterprise Cloud</span></div>
-            <div class="stack-entry"><span>CI/CD (GitHub Actions, Jest)</span><span class="meta">+3,000 Tests</span></div>
+            <div class="stack-entry"><span>CI/CD (GitHub Actions, Jest, unittest)</span><span class="meta">Automated QA</span></div>
             <div class="stack-entry"><span>Railway, Vercel &amp; Sentry</span><span class="meta">Infra &amp; Telemetry</span></div>
             <div class="stack-entry"><span>Claude Code &amp; Gemini API</span><span class="meta">Deterministic AI</span></div>
           </div>
@@ -384,13 +459,13 @@
 
     <!-- SECTION: CERTIFICATIONS & HONORS -->
     <section class="section" id="certs">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Credentials</span>
         <h2 class="section-heading">Certifications &amp; Honors</h2>
       </div>
 
       <div class="cert-list">
-        <div class="cert-row">
+        <div class="cert-row reveal">
           <div class="cert-main">
             <span class="cert-title">Security, Compliance &amp; Governance for AI Solutions</span>
             <span class="cert-meta">Amazon Web Services · AWS Training &amp; Certification (2026)</span>
@@ -398,7 +473,7 @@
           <a class="cert-link" href="./assets/certificates/aws-ai-security-governance.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
         </div>
 
-        <div class="cert-row">
+        <div class="cert-row reveal">
           <div class="cert-main">
             <span class="cert-title">AWS Certified AI Practitioner Learning Plan</span>
             <span class="cert-meta">Amazon Web Services · AWS Training &amp; Certification (2026)</span>
@@ -406,7 +481,7 @@
           <a class="cert-link" href="./assets/certificates/aws-ai-practitioner.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
         </div>
 
-        <div class="cert-row">
+        <div class="cert-row reveal">
           <div class="cert-main">
             <span class="cert-title">Claude Code in Action</span>
             <span class="cert-meta">Anthropic (2026)</span>
@@ -414,15 +489,26 @@
           <a class="cert-link" href="./assets/certificates/claude-code-in-action.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
         </div>
 
-        <div class="cert-row">
+        <div class="cert-row reveal">
+          <div class="cert-main">
+            <span class="cert-title">Full Speed Python</span>
+            <span class="cert-meta">Educative (2026)</span>
+          </div>
+          <a class="cert-link" href="./assets/certificates/full-speed-python.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
+        </div>
+
+        <div class="cert-row reveal">
           <div class="cert-main">
             <span class="cert-title">C &amp; C++ Programming</span>
             <span class="cert-meta">Codecademy (2025)</span>
           </div>
-          <a class="cert-link" href="./assets/certificates/c-programming.pdf" target="_blank" rel="noopener noreferrer">Credential PDF ↗</a>
+          <div class="cert-links">
+            <a class="cert-link" href="./assets/certificates/c-programming.pdf" target="_blank" rel="noopener noreferrer">C PDF ↗</a>
+            <a class="cert-link" href="./assets/certificates/cpp-programming.pdf" target="_blank" rel="noopener noreferrer">C++ PDF ↗</a>
+          </div>
         </div>
 
-        <div class="cert-row">
+        <div class="cert-row reveal">
           <div class="cert-main">
             <span class="cert-title">NAVES 2026 Finalist</span>
             <span class="cert-meta">IAE Business School · Universidad Austral (2026)</span>
@@ -434,10 +520,10 @@
 
     <!-- SECTION: CONTACT -->
     <section class="section" id="contact">
-      <div class="contact-box">
+      <div class="contact-box reveal">
         <h2 class="contact-headline">Contact</h2>
         <p class="contact-text">
-          Available for cybersecurity, application security, systems engineering, and technical collaboration.
+          Available for Jr SOC / NOC, application security, Linux sysadmin, and AI systems integration roles.
         </p>
 
         <div class="contact-grid">
@@ -479,13 +565,13 @@
     <!-- Footer -->
     <footer class="footer">
       <div>© <span id="year"></span> Mateo Cioppa</div>
-      <div>Buenos Aires / La Plata, Argentina</div>
+      <div>La Plata / Buenos Aires, Argentina</div>
     </footer>
 
   </main>
 
-  <!-- Three.js Ambient Scene Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="./assets/js/main.js"></script>
+  <!-- Three.js Ambient Scene Scripts (SRI-verified) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="./assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,47 +1,43 @@
-# Mateo Cioppa — Engineering Portfolio
+# Mateo Cioppa — Cybersecurity & Systems Portfolio
 
 > **Live Deployment:** [mateocioppa.vercel.app](https://mateocioppa.vercel.app/)  
-> **Identity:** Computer Engineering Student @ UNLP · Systems, Cybersecurity & Applied AI · Former Startup CTO
+> **Identity:** Computer Engineering Student @ UNLP · Cybersecurity, AppSec, Linux Systems & Applied AI · Former CTO @ OrbitUp
 
 ---
 
-## 🏛️ Overview & Architecture
+## Overview & Architecture
 
-Personal engineering portfolio showcasing verified production systems, low-level architecture, and applied AI pipelines. Built with zero runtime bloat, high-performance WebGL, and accessible semantic HTML.
+Personal engineering and security portfolio showcasing zero-dependency Python tooling (`cyber-portfolio`), verified wargame/lab tracks, production AppSec engineering (OrbitUp), and printable A4 CVs.
 
-### Tech Stack:
-- **Core:** Semantic HTML5, CSS3 Variables, Vanilla ES6+ JavaScript.
-- **3D Visualization:** Three.js (r128) + UnrealBloomPass post-processing (Cybernetic Geodesic Polyhedral Core with gyroscopic orbital rings).
-- **Typography:** Cormorant Garamond (Editorial Serif), Hanken Grotesk (Humanist Sans), JetBrains Mono (Technical Monospace).
-- **Deployment:** Vercel Continuous Delivery with Edge CDN.
+### Tech Stack
+- **Core:** Semantic HTML5, CSS3 Custom Properties, Vanilla ES6+ JavaScript.
+- **3D Visualization:** Three.js (r128) wireframe geodesic icosahedron with pointer-reactive parallax and dual orbital rings.
+- **Interactive Modules:** Live CLI output switcher + copy-to-clipboard for `cyber-portfolio`, stack domain filter, scroll progress bar, and OrbitUp showcase tabs.
+- **Typography:** Cormorant Garamond (Editorial Serif), Hanken Grotesk (Sans), JetBrains Mono (Technical Monospace).
+- **Deployment:** Vercel static edge delivery.
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
-```
+```text
 portfolio/
-├── index.html            # Single-page semantic architecture
-├── cv.html               # Printable curriculum vitae
+├── index.html            # Main cybersecurity & engineering portfolio
+├── cv-cyber.html         # Printable A4 Cybersecurity & Systems CV
+├── cv.html               # Printable A4 Product/Full-Stack CV
 └── assets/
+    ├── certificates/     # Verified PDF credentials
     ├── css/
-    │   └── main.css      # Dark cybernetic HUD styling & responsive rules
+    │   └── main.css      # Monochrome theme, interactive CLI & responsive rules
     ├── js/
-    │   └── main.js       # Three.js 3D Core, scroll tracking & typewriter
+    │   └── main.js       # Three.js core, CLI switcher, stack filter & scrollspy
     └── img/              # Production screenshots (OrbitUp ecosystem)
 ```
 
 ---
 
-## 🚀 Local Development
+## Local Development
 
 ```bash
-# Serve locally using any static web server
 python3 -m http.server 3000
-# or
-npx serve .
 ```
-
----
-
-© Mateo Cioppa. All rights reserved.
